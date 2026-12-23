@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Support</title>
+<meta name="description" content="Help with the Cue app.">
+<link rel="icon" href="../img/icon.png">
+<style>
+  :root {
+    --paper: #F7F5F1;
+    --ink: #17151A;
+    --ink-soft: #514C56;
+    --muted: #736D78;
+    --hairline: #E3DED6;
+    --accent: #8F5200;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0D0B12;
+      --ink: #F5F2EC;
+      --ink-soft: #BDB7C2;
+      --muted: #938D99;
+      --hairline: #2B2733;
+      --accent: #FFB224;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; }
+  .eyebrow {
+    font: 12px/1 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+  h1 {
+    font: 400 40px/1.1 "New York", ui-serif, Georgia, "Times New Roman", serif;
+    margin: 0 0 8px;
+  }
+  .updated { color: var(--muted); margin: 0 0 32px; font-size: 15px; }
+  .summary {
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 20px 0;
+    margin: 0 0 32px;
+    font-size: 19px;
+  }
+  h2 {
+    font: 400 24px/1.25 "New York", ui-serif, Georgia, "Times New Roman", serif;
+    margin: 36px 0 8px;
+  }
+  p, li { color: var(--ink-soft); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; display: block; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 16px; }
+  .shots img, .wide { border-radius: 18px; border: 1px solid var(--hairline); }
+  .wide { margin: 0 0 32px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Cue</p>
+  <h1>Support</h1>
+  <p class="updated">A movie and show tracker for iPhone and iPad.</p>
+
+  <p class="summary">Need a hand or found a bug? Email <a href="mailto:satrajstudios@gmail.com?subject=Cue">satrajstudios@gmail.com</a> and say which device and iOS version you're using. Replies usually come within a couple of days.</p>
+
+  <h2>How do I start tracking a show?</h2>
+  <p>Find it in Discover or Search, open it and tap Start Watching. Its next episode then waits for you in Up Next.</p>
+
+  <h2>How do I mark a whole season as watched?</h2>
+  <p>Open the show, open the season and choose Mark Season Watched.</p>
+
+  <h2>How do I put a playlist in order?</h2>
+  <p>Open the playlist and tap the &hellip; button. Sort By orders it by release year or name, and Reorder &amp; Remove lets you drag titles where you want them.</p>
+
+  <h2>How do I share a playlist?</h2>
+  <p>Open the playlist and tap the person icon, then invite people and choose whether they can view or edit. Everyone needs Cue and an Apple device signed in to iCloud. They see the playlist, not your watch history.</p>
+
+  <h2>My library isn't syncing</h2>
+  <p>Make sure each device is signed in to the same iCloud account and that iCloud is turned on for Cue. The first sync can take a few minutes.</p>
+
+  <h2>I'm not getting episode alerts</h2>
+  <p>Check that alerts are on in Cue's Settings, that notifications are allowed in Settings &rsaquo; Notifications &rsaquo; Cue, and that a Focus isn't silencing them.</p>
+
+  <h2>Where to Watch is wrong or empty</h2>
+  <p>Check your country in Cue's Settings. Streaming availability comes from JustWatch through TMDB, so it can lag behind a service's changes and isn't available for every title.</p>
+
+  <h2>I can't find Describe a Playlist</h2>
+  <p>It needs a device with Apple Intelligence turned on.</p>
+
+  <h2>Charades doesn't notice when I tilt</h2>
+  <p>Hold the phone sideways and level on your forehead during the countdown, then tilt it clearly down or up. You can also turn off Tilt to Answer and use the buttons.</p>
+
+  <h2>How do I back up or erase my library?</h2>
+  <p>In Cue's Settings, under Your Data, you can save a backup file, restore one, or erase everything and start over.</p>
+
+  <h2>Privacy</h2>
+  <p>Cue doesn't collect any data about you. Read the full <a href="../privacy/">privacy policy</a>.</p>
+
+  <h2>Credits</h2>
+  <p>Movie and show data comes from <a href="https://www.themoviedb.org">TMDB</a>, and streaming availability from <a href="https://www.justwatch.com">JustWatch</a>. Cue uses the TMDB API but is not endorsed or certified by TMDB.</p>
+
+
+  <footer>Cue is made by Satraj Studios · <a href="../privacy/">Privacy Policy</a></footer>
+</main>
+</body>
+</html>

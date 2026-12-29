@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue: Movie &amp; Show Tracker</title>
+<meta name="description" content="Cue tracks every show and movie you watch, tells you what to watch next, and shows where to stream it. Free for iPhone and iPad.">
+<meta property="og:title" content="Cue: Movie &amp; Show Tracker">
+<meta property="og:description" content="Track it. Plan it. Watch it. A movie and show tracker for iPhone and iPad.">
+<meta property="og:image" content="https://satrajstudios.github.io/cue/img/shot-1.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F5F1;
+    --card: #FFFFFF;
+    --ink: #17151A;
+    --ink-soft: #514C56;
+    --muted: #736D78;
+    --hairline: #E3DED6;
+    --accent: #8F5200;
+    --amber: #FFB224;
+    --amber-2: #FF7A0F;
+    --plum: #2A1B3A;
+    --night: #0D0B12;
+    --serif: "Instrument Serif", "New York", ui-serif, Georgia, serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0D0B12;
+      --card: #17141E;
+      --ink: #F5F2EC;
+      --ink-soft: #BDB7C2;
+      --muted: #938D99;
+      --hairline: #2B2733;
+      --accent: #FFB224;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+  a { color: var(--accent); }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font: 500 12px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow i { width: 7px; height: 9px; border-radius: 2px; background: var(--amber-2); }
+  .eyebrow i + i { margin-left: -7px; background: var(--amber); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
+  em { font-style: italic; color: var(--accent); }
+
+  /* Header */
+  header { position: relative; z-index: 2; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 400 26px/1 var(--serif); }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav a { color: var(--ink-soft); text-decoration: none; font: 400 13px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-left: 22px; }
+  nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
+  .hero h1 { font-size: clamp(50px, 6.8vw, 90px); line-height: .95; margin-top: 22px; }
+  .lede { font-size: 19px; color: var(--ink-soft); max-width: 30em; margin: 24px 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px;
+    background: var(--ink); color: var(--paper); text-decoration: none; font: 500 15px/1.2 var(--sans);
+  }
+  .badge svg { width: 22px; height: 22px; fill: currentColor; }
+  .badge small { display: block; font-size: 11px; opacity: .7; font-weight: 400; }
+  .note { font: 400 13px/1.4 var(--mono); color: var(--muted); }
+  .phones { position: relative; height: 640px; }
+  .phone {
+    position: absolute; width: 270px; border-radius: 34px; overflow: hidden;
+    box-shadow: 0 30px 60px rgba(23,14,32,.24), 0 6px 14px rgba(23,14,32,.12);
+  }
+  .phone.one { left: 6%; top: 10px; transform: rotate(-4deg); z-index: 2; }
+  .phone.two { right: 4%; top: 70px; transform: rotate(5deg); }
+  .glow { position: absolute; border-radius: 50%; filter: blur(30px); pointer-events: none; }
+  .glow.amber { width: 560px; height: 560px; right: 20px; top: -40px; background: radial-gradient(circle, rgba(255,140,20,.24), rgba(255,140,20,0) 70%); }
+  .glow.plum { width: 560px; height: 560px; right: -180px; top: 180px; background: radial-gradient(circle, rgba(110,70,160,.20), rgba(110,70,160,0) 70%); }
+
+  /* Queue strip */
+  .strip { background: linear-gradient(120deg, var(--plum), var(--night) 60%); color: #F5F2EC; }
+  .strip .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; padding: 56px 16px; }
+  .strip h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.02; }
+  .strip h2 em { color: var(--amber); }
+  .strip p { color: #BDB7C2; margin: 16px 0 0; max-width: 26em; }
+  .queue { list-style: none; margin: 0; padding: 0; }
+  .queue li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .queue li:last-child { border-bottom: 0; }
+  .queue .n { font: 500 13px/1 var(--mono); color: #938D99; width: 1.6em; }
+  .queue .t { flex: 1; font: 400 24px/1.1 var(--serif); }
+  .queue .s { font: 500 12px/1 var(--mono); letter-spacing: .06em; color: #938D99; }
+  .queue .done .t { color: #938D99; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .queue .next .s { color: var(--night); background: var(--amber); padding: 7px 11px; border-radius: 999px; }
+
+  /* Features */
+  section { padding: 88px 0; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .section-head h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1; margin-top: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--hairline); border-radius: 22px; padding: 26px; }
+  .card h3 { font-size: 26px; line-height: 1.1; margin: 14px 0 8px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 16px; }
+  .card .k { font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .gallery img { border-radius: 22px; box-shadow: 0 14px 30px rgba(23,14,32,.12); }
+
+  /* iPad */
+  .ipad .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .ipad h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1; margin: 18px 0 18px; }
+  .ipad p { color: var(--ink-soft); margin: 0 0 14px; }
+  .tablet { border-radius: 30px; overflow: hidden; border: 10px solid #1B1A22; box-shadow: 0 30px 60px rgba(23,14,32,.2); }
+
+  /* Privacy */
+  .privacy { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+  .privacy .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .privacy h2 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1; margin-top: 18px; }
+  .privacy ul { list-style: none; padding: 0; margin: 0; }
+  .privacy li { padding: 14px 0; border-bottom: 1px solid var(--hairline); color: var(--ink-soft); }
+  .privacy li:last-child { border-bottom: 0; }
+  .privacy li b { color: var(--ink); font-weight: 600; }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--ink-soft); text-decoration: none; margin-left: 18px; }
+  footer a:first-child { margin-left: 0; }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .privacy .wrap, .ipad .wrap { grid-template-columns: 1fr; }
+    .phones { height: 520px; }
+    .phone { width: 220px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .strip .wrap { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    nav a:not(:last-child) { display: none; }
+    .phones { height: 430px; }
+    .phone { width: 180px; border-radius: 24px; }
+    .grid { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Cue</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="glow amber"></div>
+  <div class="glow plum"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><i></i>Movie &amp; show tracker</span>
+      <h1>Track it. Plan it.<br><em>Watch it.</em></h1>
+      <p class="lede">Cue keeps track of every show and movie you watch, tells you what to watch next, and shows where to stream it in your country, on iPhone and iPad.</p>
+      <div class="cta">
+        <span class="badge" aria-label="Coming soon to the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.17-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.27-.87-2.3-3.45zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
+          <span><small>Coming soon to the</small>App Store</span>
+        </span>
+        <span class="note">Free · iPhone &amp; iPad · No account</span>
+      </div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img class="phone one" src="img/shot-1.jpg" alt="">
+      <img class="phone two" src="img/shot-2.jpg" alt="">
+    </div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <h2>Describe the mood.<br><em>Cue builds the list.</em></h2>
+      <p>Describe a playlist and Cue finds real titles and puts them in order. It runs on your device, and needs one with Apple Intelligence.</p>
+    </div>
+    <ol class="queue" aria-label="Example playlist: a cosy Halloween marathon">
+      <li class="done"><span class="n">1</span><span class="t">Hocus Pocus</span><span class="s">WATCHED</span></li>
+      <li class="next"><span class="n">2</span><span class="t">Practical Magic</span><span class="s">UP NEXT</span></li>
+      <li><span class="n">3</span><span class="t">Beetlejuice</span><span class="s">1H 32M</span></li>
+      <li><span class="n">4</span><span class="t">Coraline</span><span class="s">1H 40M</span></li>
+    </ol>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><i></i><i></i>What it does</span>
+      <h2>Less scrolling,<br><em>more watching.</em></h2>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="k">Up Next</span><h3>The next episode, ready</h3><p>Every show you're watching, with its next episode one tap from watched. Mark whole seasons, rewatch anything, and pick up where you left off.</p></div>
+      <div class="card"><span class="k">Where to watch</span><h3>On the services you pay for</h3><p>Pick your country and streaming services, and Cue puts what's on them first. Every title shows where to stream, rent or buy it.</p></div>
+      <div class="card"><span class="k">Calendar</span><h3>Never miss a premiere</h3><p>New episodes and premieres on one calendar, with an alert on the day, countdowns, and one tap to add a date to your own calendar.</p></div>
+      <div class="card"><span class="k">Playlists</span><h3>Plan the whole marathon</h3><p>Put movies, shows and single episodes in order, add notes, set a finish date, and see whether you're ahead or behind.</p></div>
+      <div class="card"><span class="k">Together</span><h3>Share a list over iCloud</h3><p>Invite people to view or edit a playlist. They see the list and who added what, never your watch history.</p></div>
+      <div class="card"><span class="k">Play</span><h3>Settle movie night</h3><p>Pick for Me chooses by time and mood, or spin the wheel. Then play charades or trivia made from the titles you love.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="gallery">
+      <img src="img/shot-2.jpg" alt="Discover, with filters along the top, a trending movie and recommendations" loading="lazy">
+      <img src="img/shot-3.jpg" alt="A movie's page, with its artwork, Watchlist and Watch buttons, and key facts" loading="lazy">
+      <img src="img/shot-4.jpg" alt="A playlist with a finish date, titles watched, screen time left and pace" loading="lazy">
+      <img src="img/shot-5.jpg" alt="The Play tab, with Pick for Me, Spin the Wheel, Charades and Trivia" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="ipad" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><i></i>On iPad</span>
+      <h2>Your week,<br><em>on a bigger screen.</em></h2>
+      <p>See what's ready to watch, what airs this week and how long you've watched, all on one page.</p>
+      <p>Your library stays in sync between your iPhone and iPad through your own iCloud account, and Home Screen widgets keep the next episode in view.</p>
+    </div>
+    <img class="tablet" src="img/ipad.jpg" alt="Cue on iPad, with Up Next, Continue Watching and This Week" loading="lazy">
+  </div>
+</section>
+
+<section id="privacy" class="privacy">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><i></i><i></i>Private by design</span>
+      <h2>What you watch<br><em>is your business.</em></h2>
+    </div>
+    <ul>
+      <li><b>No accounts, no ads, no tracking.</b> There's nothing to sign up for.</li>
+      <li><b>In your own iCloud.</b> Your library and watch history are stored on your devices and in your iCloud account, where we can't see them.</li>
+      <li><b>Data Not Collected.</b> Read the <a href="privacy/">privacy policy</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Satraj Studios · Movie and show data from <a href="https://www.themoviedb.org" style="margin:0">TMDB</a>, streaming availability from <a href="https://www.justwatch.com" style="margin:0">JustWatch</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+    <span><a href="support/">Support</a><a href="privacy/">Privacy Policy</a><a href="mailto:satrajstudios@gmail.com">Contact</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

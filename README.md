@@ -7,4 +7,4 @@ Public pages for Satraj Studios apps.
 - Moon Layer: [landing page](https://satrajstudios.github.io/moonlayer/) · [privacy policy](https://satrajstudios.github.io/moonlayer/privacy/) · [support](https://satrajstudios.github.io/moonlayer/support/)
 - DuoWeather: [landing page](https://satrajstudios.github.io/duoweather/) · [privacy policy](https://satrajstudios.github.io/duoweather/privacy/) · [support](https://satrajstudios.github.io/duoweather/support/)
 - Cue: [landing page](https://satrajstudios.github.io/cue/) · [privacy policy](https://satrajstudios.github.io/cue/privacy/) · [support](https://satrajstudios.github.io/cue/support/)
-- Satraj Money: [privacy policy](https://satrajstudios.github.io/money/privacy/) · [support](https://satrajstudios.github.io/money/support/)
+- Satraj Money: [landing page](https://satrajstudios.github.io/money/) · [privacy policy](https://satrajstudios.github.io/money/privacy/) · [support](https://satrajstudios.github.io/money/support/)
